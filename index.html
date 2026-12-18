@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NALDO GRAFIC - Vector & Text Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fuentes para el Creador de Textos -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@700;900&family=Montserrat:wght@700;900&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Righteous&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+  <!-- Librería de Vectorización -->
+  <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">NG</span>
+      <div>
+        <h1>NALDO GRAFIC</h1>
+        <p>Vectorizador IA • Semitonos • Textos con Efectos</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="vector-tab">🖼️ Imagen y Vector</button>
+      <button class="tab-btn" data-tab="text-tab">✨ Creador de Textos</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PESTAÑA 1: IMAGEN Y VECTOR ==================== -->
+    <section id="vector-tab" class="tab-content active">
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>1. Cargar Imagen</h3>
+          <label class="file-btn">
+            📁 Subir Imagen
+            <input type="file" id="imageInput" accept="image/*">
+          </label>
+          <button id="resetImgBtn" class="btn secondary full">↺ Restaurar Original</button>
+        </div>
+
+        <div class="panel">
+          <h3>2. Eliminar Fondo y Colores</h3>
+          <button id="removeBgAutoBtn" class="btn primary full">🪄 Quitar Fondo Predominante</button>
+          <button id="eyedropperBtn" class="btn secondary full">💧 Borrar Color (Clic en imagen)</button>
+          <div class="control-group">
+            <label>Tolerancia de color: <span id="tolVal">35</span></label>
+            <input type="range" id="colorTolerance" min="5" max="120" value="35">
+          </div>
+          <div class="control-group">
+            <label>Limpiar bordes semitransparentes</label>
+            <button id="cleanAlphaBtn" class="btn secondary full">🧹 Endurecer Bordes (DTF)</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>3. Semitonos (Halftone)</h3>
+          <div class="control-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="halftoneToggle"> Activar Semitonos
+            </label>
+          </div>
+          <div class="control-group">
+            <label>Tamaño de punto: <span id="dotVal">8</span> px</label>
+            <input type="range" id="halftoneSize" min="3" max="24" value="8">
+          </div>
+          <button id="applyHalftoneBtn" class="btn secondary full">⚫ Aplicar Semitonos</button>
+        </div>
+
+        <div class="panel">
+          <h3>4. Convertir a Vector</h3>
+          <div class="control-group">
+            <label>Detalle / Colores: <span id="vecColorsVal">16</span></label>
+            <input type="range" id="vecColors" min="2" max="32" value="16">
+          </div>
+          <button id="vectorizeBtn" class="btn primary full">⚡ Vectorizar Imagen</button>
+        </div>
+
+        <div class="panel">
+          <h3>5. Descargar Resultado</h3>
+          <div class="btn-grid">
+            <button id="dlPngBtn" class="btn success">PNG</button>
+            <button id="dlSvgBtn" class="btn success">SVG</button>
+            <button id="dlCdrBtn" class="btn success" title="Descarga SVG optimizado para abrir directo en CorelDRAW">CDR (SVG)</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="zoom-bar">
+          <button id="zoomOutBtn" title="Alejar">−</button>
+          <span id="zoomLevel">100%</span>
+          <button id="zoomInBtn" title="Acercar">+</button>
+          <button id="zoomResetBtn" title="Restablecer Zoom">1:1</button>
+          <span class="hint" id="modeHint">Modo: Vista / Zoom con gestos o rueda</span>
+        </div>
+
+        <div class="canvas-viewport" id="viewport">
+          <div class="canvas-stage" id="stage">
+            <canvas id="mainCanvas"></canvas>
+            <div id="svgPreview" class="svg-overlay hidden"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PESTAÑA 2: CREADOR DE TEXTOS ==================== -->
+    <section id="text-tab" class="tab-content">
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>1. Texto y Fuente</h3>
+          <div class="control-group">
+            <label>Escribe tu texto:</label>
+            <textarea id="textInput" rows="2">NALDO GRAFIC</textarea>
+          </div>
+          <div class="control-group">
+            <label>Tipografía:</label>
+            <select id="fontSelect">
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="Anton">Anton</option>
+              <option value="Montserrat">Montserrat Black</option>
+              <option value="Cinzel">Cinzel (Elegante)</option>
+              <option value="Oswald">Oswald</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Righteous">Righteous</option>
+              <option value="Permanent Marker">Permanent Marker</option>
+              <option value="Pacifico">Pacifico (Script)</option>
+              <option value="Rubik Mono One">Rubik Mono One</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Tamaño: <span id="fontSizeVal">120</span> px</label>
+            <input type="range" id="fontSize" min="40" max="240" value="120">
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>2. Efectos Especiales</h3>
+          <div class="control-group">
+            <label>Estilo / Material:</label>
+            <select id="effectSelect">
+              <option value="gold">✨ Dorado Metalizado</option>
+              <option value="chrome">🪞 Metálico / Cromado</option>
+              <option value="silver">⚪ Plata Cepillada</option>
+              <option value="copper">🟠 Cobre / Bronce</option>
+              <option value="fire">🔥 Fuego / Degradado Rojo-Amarillo</option>
+              <option value="neon">💡 Neón Azul Eléctrico</option>
+              <option value="solid">🎨 Color Sólido</option>
+            </select>
+          </div>
+          <div class="control-group" id="solidColorGroup" style="display:none;">
+            <label>Color base:</label>
+            <input type="color" id="solidColor" value="#00a8ff">
+          </div>
+          <div class="control-group">
+            <label>Grosor de Contorno: <span id="strokeVal">4</span> px</label>
+            <input type="range" id="strokeWidth" min="0" max="20" value="4">
+          </div>
+          <div class="control-group">
+            <label>Color de Contorno:</label>
+            <input type="color" id="strokeColor" value="#000000">
+          </div>
+          <div class="control-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="shadowToggle" checked> Sombra 3D / Profundidad
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>3. Descargar Texto Aparte</h3>
+          <div class="btn-grid">
+            <button id="dlTextPngBtn" class="btn success">PNG Transparente</button>
+            <button id="dlTextSvgBtn" class="btn success">SVG</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="canvas-viewport text-viewport">
+          <canvas id="textCanvas" width="1200" height="500"></canvas>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
